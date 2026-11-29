@@ -10,7 +10,7 @@ cask "23step-overlay" do
   homepage "https://23step.com/getting-started/desktop-overlay"
 
   auto_updates true
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "23step Overlay.app"
 
