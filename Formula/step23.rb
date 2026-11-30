@@ -1,7 +1,6 @@
 class Step23 < Formula
   desc "CLI and capture daemon for 23step AI coding agent workflows"
   homepage "https://23step.com"
-  version "0.2.0"
   license "Apache-2.0"
 
   on_macos do
