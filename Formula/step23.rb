@@ -1,27 +1,27 @@
 class Step23 < Formula
   desc "CLI, browser/X11 capture daemon, and local MCP server for 23step"
   homepage "https://23step.com"
-  version "0.2.0.20261201082841"
+  version "0.2.0.20261201193950"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201082841/23step_0.2.0.20261201082841_darwin_arm64.tar.gz"
-      sha256 "9119d72f63989c0d0206e8ff8c4096d90c83d54b8778165ea3c2713608bbd3de"
+      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_darwin_arm64.tar.gz"
+      sha256 "d06199028fda9fbbc42377e647f69de251d7bdf8f5890e242dd9ba7a55c18412"
     end
     if Hardware::CPU.intel?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201082841/23step_0.2.0.20261201082841_darwin_amd64.tar.gz"
-      sha256 "3e6d48046f81168aa2c206fcce3e3898646b948f41395d6c0f95cb8ac85b93e3"
+      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_darwin_amd64.tar.gz"
+      sha256 "25cdef2043d97c7ee1202e12d59ea1d48983f0976aab686b979f8822514b9e8c"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201082841/23step_0.2.0.20261201082841_linux_arm64.tar.gz"
-      sha256 "fa8a8f1a3306821f8e7659af2f57eb870ca0d2f334adb964184422b8706ce7fe"
+      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_linux_arm64.tar.gz"
+      sha256 "cded44b3df994c6257b2a8cbe8023d5e000b8c493f269b3435c0c33bc264277d"
     end
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201082841/23step_0.2.0.20261201082841_linux_amd64.tar.gz"
-      sha256 "abb8c8843e84f2fe570ced7216814e5bb98774defd2bb6c40e35438991407091"
+      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_linux_amd64.tar.gz"
+      sha256 "bc39796c92ef2249c7233d95801d988bbac6b62545d52af7d0c255f057270da9"
     end
   end
 
