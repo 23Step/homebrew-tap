@@ -1,11 +1,11 @@
 cask "23step-overlay" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.2.0.20261201044929"
-  sha256 arm:   "b577ae40eccf26fd1e31f1aeaa02ae0897207d6d7f847d5196ab10c4e4467ae8",
-         intel: "93b4e4190a77c51d6079a6dd540a30eaa8d5239ab2132ce9396343f282cca24e"
+  version "0.2.0.20261201082841"
+  sha256 arm:   "63d03b786ef525a8dff2167032f9c31b06e3750387489101f679318bef5cf65c",
+         intel: "b3c3978a6271df2fd6a713cecaa6088e5b995ee5937b8dab0138b4b8c6b0fae6"
 
-  url "https://api.23step.com/dist/releases/0.2.0.20261201044929/23step-overlay_0.2.0.20261201044929_darwin_#{arch}.zip"
+  url "https://api.23step.com/dist/releases/0.2.0.20261201082841/23step-overlay_0.2.0.20261201082841_darwin_#{arch}.zip"
   name "23step Overlay"
   desc "Floating desktop HUD for live 23step cloud and local AI coding agents"
   homepage "https://23step.com/getting-started/desktop-overlay"
