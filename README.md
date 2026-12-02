@@ -1,6 +1,6 @@
 # 23step Homebrew Tap
 
-Official Homebrew tap for [23step](https://23step.com). Source code for the CLI, Desktop Overlay, and coding-agent hooks is published in [23Step/23step-client](https://github.com/23Step/23step-client) under Apache-2.0.
+Official Homebrew tap for [23step](https://23step.com). Source code for the CLI, Desktop Overlay, and coding-agent hooks is published in [23Step/23step](https://github.com/23Step/23step) under Apache-2.0.
 
 ## Install 23step CLI (macOS & Linux)
 

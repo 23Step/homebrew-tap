@@ -1,37 +1,35 @@
 class Step23 < Formula
-  desc "CLI, browser/X11 capture daemon, and local MCP server for 23step"
-  homepage "https://23step.com"
-  version "0.2.0.20261201193950"
+  desc "Local replay server, capture daemon, and hooks for AI coding agents"
+  homepage "https://open.23step.com"
+  license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_darwin_arm64.tar.gz"
-      sha256 "d06199028fda9fbbc42377e647f69de251d7bdf8f5890e242dd9ba7a55c18412"
+      url "https://github.com/23Step/23step/releases/download/v0.3.0/23step_0.3.0_darwin_arm64.tar.gz"
+      sha256 "db77e5ae621b8a6b6be37b29c881f3c5060704834cf9b6dd4544548240abc22e"
     end
     if Hardware::CPU.intel?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_darwin_amd64.tar.gz"
-      sha256 "25cdef2043d97c7ee1202e12d59ea1d48983f0976aab686b979f8822514b9e8c"
+      url "https://github.com/23Step/23step/releases/download/v0.3.0/23step_0.3.0_darwin_amd64.tar.gz"
+      sha256 "c1374824b7aa2a326ea9f499b26e50c5b556a49d85e35853b9848b0cb0a193d5"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_linux_arm64.tar.gz"
-      sha256 "cded44b3df994c6257b2a8cbe8023d5e000b8c493f269b3435c0c33bc264277d"
+      url "https://github.com/23Step/23step/releases/download/v0.3.0/23step_0.3.0_linux_arm64.tar.gz"
+      sha256 "0532ddc81dae6030881a96f55717960f5161bf0cab1955fd39581cdd543f4796"
     end
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://api.23step.com/dist/releases/0.2.0.20261201193950/23step_0.2.0.20261201193950_linux_amd64.tar.gz"
-      sha256 "bc39796c92ef2249c7233d95801d988bbac6b62545d52af7d0c255f057270da9"
+      url "https://github.com/23Step/23step/releases/download/v0.3.0/23step_0.3.0_linux_amd64.tar.gz"
+      sha256 "8a73452785838f3fe31f2d84d284f6a20bbd976e5fa6ffc13d86efb5c37c6272"
     end
   end
 
   def install
     bin.install "23step"
-    bin.install "23step-mcp" if File.exist?("23step-mcp")
   end
 
   test do
-    assert_match "23step", shell_output("#{bin}/23step --version")
-    assert_match "23step-mcp", shell_output("#{bin}/23step-mcp --version") if File.exist?("#{bin}/23step-mcp")
+    assert_match version.to_s, shell_output("#{bin}/23step --version")
   end
 end
