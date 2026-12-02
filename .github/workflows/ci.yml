@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
+  HOMEBREW_NO_INSTALLED_DEPENDENTS_CHECK: "1"
+
+jobs:
+  audit-and-test-macos:
+    name: Audit & test Formula + Cask (macOS)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Link checkout as local 23step/tap
+        run: |
+          set -euo pipefail
+          TAP_DIR="$(brew --repository)/Library/Taps/23step/homebrew-tap"
+          rm -rf "${TAP_DIR}"
+          mkdir -p "$(dirname "${TAP_DIR}")"
+          ln -s "${GITHUB_WORKSPACE}" "${TAP_DIR}"
+          brew trust 23step/tap || true
+
+      - name: Verify Ruby syntax and alias symlink
+        run: |
+          set -euo pipefail
+          ruby -c Formula/step23.rb
+          ruby -c Casks/23step-overlay.rb
+          test -L Aliases/23step
+          test "$(readlink Aliases/23step)" = "../Formula/step23.rb"
+
+      - name: Style & strict online audit (Formula + Cask)
+        run: |
+          set -euo pipefail
+          brew style --formula 23step/tap/step23
+          brew style --cask 23step/tap/23step-overlay
+          brew audit --strict --online --formula 23step/tap/step23
+          brew audit --strict --online --cask 23step/tap/23step-overlay
+
+      - name: Install and test 23step CLI via alias
+        run: |
+          set -euo pipefail
+          brew install --verbose 23step/tap/23step
+          brew test --verbose 23step/tap/23step
+          23step --version
+          23step version --json
+          brew uninstall 23step/tap/23step
+
+  audit-and-test-linux:
+    name: Audit & test Formula (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Linuxbrew
+        run: |
+          set -euo pipefail
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          echo "HOMEBREW_PREFIX=${HOMEBREW_PREFIX}" >> "${GITHUB_ENV}"
+          echo "HOMEBREW_CELLAR=${HOMEBREW_CELLAR}" >> "${GITHUB_ENV}"
+          echo "HOMEBREW_REPOSITORY=${HOMEBREW_REPOSITORY}" >> "${GITHUB_ENV}"
+          echo "${HOMEBREW_PREFIX}/bin" >> "${GITHUB_PATH}"
+          echo "${HOMEBREW_PREFIX}/sbin" >> "${GITHUB_PATH}"
+
+      - name: Link checkout as local 23step/tap
+        run: |
+          set -euo pipefail
+          TAP_DIR="$(brew --repository)/Library/Taps/23step/homebrew-tap"
+          rm -rf "${TAP_DIR}"
+          mkdir -p "$(dirname "${TAP_DIR}")"
+          ln -s "${GITHUB_WORKSPACE}" "${TAP_DIR}"
+          brew trust 23step/tap || true
+
+      - name: Audit, install, and test 23step CLI (Linux)
+        run: |
+          set -euo pipefail
+          brew style --formula 23step/tap/step23
+          brew audit --strict --online --formula 23step/tap/step23
+          brew install --verbose 23step/tap/23step
+          brew test --verbose 23step/tap/23step
+          23step --version
+          23step version --json
+          brew uninstall 23step/tap/23step
