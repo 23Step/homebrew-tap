@@ -1,9 +1,9 @@
 cask "23step-overlay" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.3.5"
-  sha256 arm:   "16d021a340c62c016273f464084985794271559d632c8214ade05ae276b41e1c",
-         intel: "6b0f400c5a6b5190bc7e37336efc5299bec072276829d470c5f87a6c137dbe71"
+  version "0.3.6"
+  sha256 arm:   "38552290118afb2aae7c74d61474bbd414a6cbda8ea7b75e9da76d7f989b4a39",
+         intel: "eee16d28e55c6fd35dd9267ddbf1578fa92220efec7eed27183e7e80ad15a6b1"
 
   url "https://github.com/23Step/23step/releases/download/v#{version}/23step-overlay_#{version}_darwin_#{arch}.zip",
       verified: "github.com/23Step/23step/"
@@ -16,6 +16,7 @@ cask "23step-overlay" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "23step Overlay.app"
