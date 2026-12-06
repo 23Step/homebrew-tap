@@ -1,9 +1,9 @@
 cask "23step-overlay" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.4.4"
-  sha256 arm:   "3f7b743a3c1bede52af013737e1338276a0975535a1d5e14347da08bcb785156",
-         intel: "e1978db5a4a008600db599a01d4d98b016e2ad0fe90244a8e28bed15c98c0450"
+  version "0.4.5"
+  sha256 arm:   "7c77e130504f6c24e6c31a95f8a6cd140aa4dafdd83c2b6e40d7781a5f1b2297",
+         intel: "08fadcfefcc9acf21c2024ffaed9469052da39144870ef8fcb1c2959b6cb54bf"
 
   url "https://github.com/23Step/23step/releases/download/v#{version}/23step-overlay_#{version}_darwin_#{arch}.zip",
       verified: "github.com/23Step/23step/"
