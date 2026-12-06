@@ -5,23 +5,23 @@ class Step23 < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/23Step/23step/releases/download/v0.4.5/23step_0.4.5_darwin_arm64.tar.gz"
-      sha256 "e0a0cea712721ed99a3b70e356c13d905025222a3ce7808d3fd24cb1b08c3657"
+      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_darwin_arm64.tar.gz"
+      sha256 "0c13bb99effedec7e0452bfd571f58844e1b38557a1d18ccfc396b950bdad8e3"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/23Step/23step/releases/download/v0.4.5/23step_0.4.5_darwin_amd64.tar.gz"
-      sha256 "b07544c0686826fc8e98ea9cae426e044ea517927d4d382bd0ed4d89118fa0dd"
+      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_darwin_amd64.tar.gz"
+      sha256 "f66fc4519966290857b546815c5d33e54e819ac1fa6f10a117b65c8c055cff6d"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/23Step/23step/releases/download/v0.4.5/23step_0.4.5_linux_arm64.tar.gz"
-      sha256 "65fa5e29ca7d971f97924ff0cd3ca16d37c6fa1cc78f31451df2860aadb1671a"
+      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_linux_arm64.tar.gz"
+      sha256 "7905f7ed15d87dfd9de0018492a7ba3a4ba2e6b06dab7207e1c2279a0f0363b1"
     end
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/23Step/23step/releases/download/v0.4.5/23step_0.4.5_linux_amd64.tar.gz"
-      sha256 "32132610353ffd60dedba13d5f14bb49d2219bb85527d91a91fab2bf86aa53fc"
+      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_linux_amd64.tar.gz"
+      sha256 "bdad3b86047a1e136f67018c16a3c3a6773128f47d109f45df8f14a4a55db874"
     end
   end
 
