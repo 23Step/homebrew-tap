@@ -1,27 +1,27 @@
 class Step23 < Formula
   desc "Local replay server, capture daemon, and hooks for AI coding agents"
   homepage "https://open.23step.com"
-  license "Apache-2.0"
+  license "AGPL-3.0-only"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_darwin_arm64.tar.gz"
-      sha256 "0c13bb99effedec7e0452bfd571f58844e1b38557a1d18ccfc396b950bdad8e3"
+      url "https://github.com/23Step/23step/releases/download/v0.4.8/23step_0.4.8_darwin_arm64.tar.gz"
+      sha256 "13e412fd8eeb9b8805c6af768f20a1bea2b19fbe01fa83dca4eead96e186c763"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_darwin_amd64.tar.gz"
-      sha256 "f66fc4519966290857b546815c5d33e54e819ac1fa6f10a117b65c8c055cff6d"
+      url "https://github.com/23Step/23step/releases/download/v0.4.8/23step_0.4.8_darwin_amd64.tar.gz"
+      sha256 "a4ac665caa61f3ce7ffa459de027fa1de203cd1c1a0714106d678c80e390246c"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_linux_arm64.tar.gz"
-      sha256 "7905f7ed15d87dfd9de0018492a7ba3a4ba2e6b06dab7207e1c2279a0f0363b1"
+      url "https://github.com/23Step/23step/releases/download/v0.4.8/23step_0.4.8_linux_arm64.tar.gz"
+      sha256 "2c8ed71029b7441598694713ac00e29b1f601343c359d5eec3dece4bff86fbca"
     end
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/23Step/23step/releases/download/v0.4.6/23step_0.4.6_linux_amd64.tar.gz"
-      sha256 "bdad3b86047a1e136f67018c16a3c3a6773128f47d109f45df8f14a4a55db874"
+      url "https://github.com/23Step/23step/releases/download/v0.4.8/23step_0.4.8_linux_amd64.tar.gz"
+      sha256 "c806ebcbfca58d922e659055c2015f00ca62e1e756c079915b4fdac13aaf08f4"
     end
   end
 
